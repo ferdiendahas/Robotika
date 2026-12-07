@@ -29,25 +29,40 @@ def zone(cx, w):
     return "kiri" if cx < w / 3 else "kanan" if cx > 2 * w / 3 else "tengah"
 
 
-def decide(dets, w, h, stop_cls, avoid_cls, near, right_cls=(), left_cls=()):
+def decide(dets, w, h, stop_cls, avoid_cls, near, right_cls=(), left_cls=(),
+           ignore_cls=(), near_turn=None, prio="stop"):
     """dets: list (nama, conf, x1, y1, x2, y2). Return (perintah, alasan).
-    Prioritas: STOP > objek penentu belok (kanan/kiri) > HINDAR menurut posisi > maju."""
-    turn = None          # (luas, perintah, alasan) -> objek terbesar menang
-    avoid = None
+
+    Kelas di ignore_cls tidak memengaruhi kendali (tetap dicatat surveillance).
+    Kelas belok pakai ambang dekat sendiri (near_turn) karena botol/HP kotaknya kecil.
+    prio="stop"  : STOP > belok > hindar > maju  (aman, default)
+    prio="belok" : belok > STOP > hindar > maju  (untuk demo: operator di depan kamera)
+    Dalam satu peran, objek terdekat (kotak terbesar) yang menang."""
+    if near_turn is None: near_turn = near
+    frame = w * h
+    stop = turn = avoid = None
     for name, conf, x1, y1, x2, y2 in dets:
+        if name in ignore_cls:
+            continue
         area = (x2 - x1) * (y2 - y1)
-        if area < near * w * h:                          # terlalu jauh -> abaikan utk kendali
+        ratio = area / frame
+        if name in right_cls or name in left_cls:
+            if ratio < near_turn:                        # terlalu jauh utk memicu belok
+                continue
+            c = "3" if name in right_cls else "2"
+            if turn is None or area > turn[0]:
+                turn = (area, c, f"{'KANAN' if c == '3' else 'KIRI'}: {name}")
+            continue
+        if ratio < near:                                 # terlalu jauh -> abaikan utk kendali
             continue
         if name in stop_cls:
-            return "0", f"STOP: {name}"
-        if name in right_cls and (turn is None or area > turn[0]):
-            turn = (area, "3", f"KANAN: {name}")
-        elif name in left_cls and (turn is None or area > turn[0]):
-            turn = (area, "2", f"KIRI: {name}")
+            if stop is None or area > stop[0]:
+                stop = (area, "0", f"STOP: {name}")
         elif name in avoid_cls and avoid is None:
             avoid = (name, zone((x1 + x2) / 2, w))
-    if turn:
-        return turn[1], turn[2]
+    for pick in ((turn, stop) if prio == "belok" else (stop, turn)):
+        if pick:
+            return pick[1], pick[2]
     if avoid:
         name, z = avoid
         return {"tengah": "5", "kiri": "3", "kanan": "2"}[z], f"HINDAR {name} ({z})"
@@ -67,12 +82,20 @@ def main():
     ap.add_argument("--avoid", default=",".join(sorted(AVOID_DEFAULT)), help="kelas HINDAR, pisah koma")
     ap.add_argument("--kanan", default=",".join(sorted(RIGHT_DEFAULT)), help="kelas pemicu belok KANAN")
     ap.add_argument("--kiri", default=",".join(sorted(LEFT_DEFAULT)), help="kelas pemicu belok KIRI")
+    ap.add_argument("--near-belok", type=float, default=0.04, dest="near_belok",
+                    help="ambang dekat khusus kelas belok (botol/HP kotaknya kecil)")
+    ap.add_argument("--abaikan", default="", help="kelas yang diabaikan untuk kendali, tetap dicatat surveillance")
+    ap.add_argument("--prio", choices=("stop", "belok"), default="stop",
+                    help="stop = STOP menang (aman). belok = botol/HP menang walau ada orang di frame")
     ap.add_argument("--gap", type=float, default=3.0, help="detik tanpa objek sebelum dianggap hilang (event baru)")
     a = ap.parse_args()
     stop_cls = {s.strip() for s in a.stop.split(",") if s.strip()}
     avoid_cls = {s.strip() for s in a.avoid.split(",") if s.strip()}
     right_cls = {s.strip() for s in a.kanan.split(",") if s.strip()}
     left_cls = {s.strip() for s in a.kiri.split(",") if s.strip()}
+    ignore_cls = {s.strip() for s in a.abaikan.split(",") if s.strip()}
+    print(f"prio={a.prio}  near={a.near}  near-belok={a.near_belok}  conf={a.conf}  hold={a.hold}")
+    print(f"KANAN={sorted(right_cls)}  KIRI={sorted(left_cls)}  abaikan={sorted(ignore_cls) or '-'}")
 
     import cv2
     from ultralytics import YOLO
@@ -119,9 +142,10 @@ def main():
                 if conf < a.conf: continue
                 x1, y1, x2, y2 = map(int, b.xyxy[0])
                 dets.append((name, conf, x1, y1, x2, y2)); counts[name] += 1
-                col = (0, 0, 255) if name in stop_cls else (255, 128, 0) if name in right_cls | left_cls else (0, 165, 255) if name in avoid_cls else (200, 200, 200)
+                pct = 100.0 * (x2 - x1) * (y2 - y1) / (w * h)
+                col = (90, 90, 90) if name in ignore_cls else (0, 0, 255) if name in stop_cls else (255, 128, 0) if name in right_cls | left_cls else (0, 165, 255) if name in avoid_cls else (200, 200, 200)
                 cv2.rectangle(img, (x1, y1), (x2, y2), col, 2)
-                cv2.putText(img, f"{name} {conf:.2f}", (x1, y1 - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.6, col, 2)
+                cv2.putText(img, f"{name} {conf:.2f} {pct:.0f}%", (x1, y1 - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.6, col, 2)
 
             # ---- Surveillance: event objek baru + statistik
             now = time.time() - t0
@@ -136,7 +160,8 @@ def main():
                 last_seen[name] = now
 
             # ---- Kendali
-            want, why = decide(dets, w, h, stop_cls, avoid_cls, a.near, right_cls, left_cls)
+            want, why = decide(dets, w, h, stop_cls, avoid_cls, a.near, right_cls, left_cls,
+                               ignore_cls, a.near_belok, a.prio)
             count = count + 1 if want == pending else 1; pending = want
             sent = ""
             if count >= a.hold and want != cmd:

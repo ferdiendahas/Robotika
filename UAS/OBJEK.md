@@ -11,7 +11,9 @@ Model `yolov8n.pt` sudah dilatih di dataset **COCO (80 kelas)**. Tanpa training 
 | **HINDAR** | chair, couch, bench, potted plant, cup, backpack, suitcase, dining table, tv, laptop, bed, teddy bear | tengah → stop+belok kiri (`5`), kiri → belok kanan (`3`), kanan → belok kiri (`2`) |
 | **PANTAU** | semua kelas lain | hanya dicatat (snapshot + log), robot tidak berubah gerak |
 
-"Dekat" = luas kotak ≥ 12% frame (`--near`). Ubah peran lewat `--stop`, `--avoid`, `--kanan`, dan `--kiri`. Prioritas: STOP > KANAN/KIRI > HINDAR > maju. Bila botol dan HP terlihat bersamaan, yang kotaknya lebih besar (lebih dekat) menang.
+"Dekat" = luas kotak ≥ 12% frame (`--near`), kecuali kelas belok yang pakai ≥ 4% (`--near-belok`) karena botol dan HP kotaknya kecil. Ubah peran lewat `--stop`, `--avoid`, `--kanan`, dan `--kiri`; `--abaikan` membuang kelas dari kendali tanpa mematikan pencatatannya. Prioritas: STOP > KANAN/KIRI > HINDAR > maju, dan `--prio belok` menukar STOP dengan KANAN/KIRI. Dalam satu peran, kotak yang lebih besar (lebih dekat) menang.
+
+Operator yang memegang botol atau HP selalu terbaca `person` → STOP, jadi belok tidak akan pernah muncul. Untuk demo pakai `--abaikan person`.
 
 ## 80 kelas COCO
 - **Orang & kendaraan:** person (orang), bicycle (sepeda), car (mobil), motorcycle (motor), airplane (pesawat), bus, train (kereta), truck (truk), boat (kapal)

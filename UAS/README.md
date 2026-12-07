@@ -88,7 +88,15 @@ Hanya objek "dekat" (luas kotak ≥ `--near` dari frame) yang memengaruhi gerak 
 | chair, couch, bench, potted plant, cup, backpack, dll. | `5` / `3` / `2` | tengah: berhenti lalu belok kiri. Kiri: belok kanan. Kanan: belok kiri |
 | tidak ada objek dekat | `1` | maju |
 
-Prioritas: STOP > botol/HP > HINDAR > maju. Objek lain tetap dipantau (surveillance) tanpa mengubah gerak. Detail kelas: [OBJEK.md](OBJEK.md).
+Prioritas: STOP > botol/HP > HINDAR > maju; `--prio belok` menukar dua yang pertama. Dalam satu peran, objek terdekat (kotak terbesar) yang menang. Objek lain tetap dipantau (surveillance) tanpa mengubah gerak.
+
+Operator yang memegang botol/HP otomatis terdeteksi sebagai `person` dan memicu STOP, sehingga belok tidak pernah jalan. Untuk demo, abaikan operator:
+
+```bash
+python scripts/robot_hybrid.py --abaikan person --near 0.12 --near-belok 0.04
+```
+
+Label tiap kotak menampilkan luas kotak dalam persen untuk mengkalibrasi `--near` dan `--near-belok` langsung dari jendela webcam. Detail kelas: [OBJEK.md](OBJEK.md).
 
 ### Opsi
 
@@ -98,6 +106,9 @@ Prioritas: STOP > botol/HP > HINDAR > maju. Objek lain tetap dipantau (surveilla
 | `--source` | `0` | indeks kamera atau path video |
 | `--conf` | `0.5` | ambang keyakinan deteksi |
 | `--near` | `0.12` | luas kotak minimal agar dianggap dekat |
+| `--near-belok` | `0.04` | ambang dekat khusus kelas belok (botol/HP kotaknya kecil) |
+| `--abaikan` | kosong | kelas yang tidak memengaruhi gerak, tetap dicatat surveillance |
+| `--prio` | `stop` | `stop` = STOP menang. `belok` = botol/HP menang walau ada orang di frame |
 | `--hold` | `3` | frame berurutan sebelum ganti perintah (anti-kedip) |
 | `--stop`, `--avoid` | lihat `OBJEK.md` | daftar kelas, pisah koma |
 | `--kanan`, `--kiri` | `bottle`, `cell phone` | kelas pemicu belok |
@@ -120,6 +131,7 @@ Prioritas: STOP > botol/HP > HINDAR > maju. Objek lain tetap dipantau (surveilla
 | Robot tidak bergerak padahal perintah terkirim | Cek GND bersama, baterai motor, kabel ENA/ENB |
 | Robot kedip jalan–berhenti | Naikkan `--hold`, turunkan `--conf` |
 | HP atau botol tidak terdeteksi | Dekatkan ke kamera (30–50 cm), turunkan `--conf 0.4` |
+| **Perintah cuma `1` dan `0`, tidak pernah belok** | Anda ikut terlihat kamera, `person` ada di daftar STOP dan STOP menang atas belok. Pakai `--abaikan person` (operator diabaikan) atau `--prio belok`. Angka `%` di label kotak = luas kotak; kalau botol di bawah `--near-belok`, dekatkan atau turunkan nilainya |
 
 ## Keselamatan
 
