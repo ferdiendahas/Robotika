@@ -1,0 +1,26 @@
+t_s,event,class,conf,snapshot
+0.70,MUNCUL,person,0.92,snapshots/20261208_131954_0000.70_person.jpg
+11.44,MUNCUL,laptop,0.51,snapshots/20261208_131954_0011.44_laptop.jpg
+18.24,MUNCUL,toothbrush,0.50,snapshots/20261208_131954_0018.24_toothbrush.jpg
+26.51,MUNCUL,cell phone,0.92,snapshots/20261208_131954_0026.51_cell_phone.jpg
+26.71,MUNCUL,laptop,0.52,snapshots/20261208_131954_0026.71_laptop.jpg
+27.94,MUNCUL,remote,0.51,snapshots/20261208_131954_0027.94_remote.jpg
+28.41,MUNCUL,person,0.73,snapshots/20261208_131954_0028.41_person.jpg
+33.68,MUNCUL,person,0.53,snapshots/20261208_131954_0033.68_person.jpg
+69.62,MUNCUL,tie,0.54,snapshots/20261208_131954_0069.62_tie.jpg
+70.61,MUNCUL,laptop,0.52,snapshots/20261208_131954_0070.61_laptop.jpg
+71.42,MUNCUL,banana,0.62,snapshots/20261208_131954_0071.42_banana.jpg
+72.55,MUNCUL,vase,0.62,snapshots/20261208_131954_0072.55_vase.jpg
+76.65,MUNCUL,bottle,0.52,snapshots/20261208_131954_0076.65_bottle.jpg
+76.72,MUNCUL,laptop,0.53,snapshots/20261208_131954_0076.72_laptop.jpg
+79.92,MUNCUL,banana,0.87,snapshots/20261208_131954_0079.92_banana.jpg
+80.32,MUNCUL,bottle,0.76,snapshots/20261208_131954_0080.32_bottle.jpg
+82.85,MUNCUL,vase,0.58,snapshots/20261208_131954_0082.85_vase.jpg
+83.94,MUNCUL,laptop,0.63,snapshots/20261208_131954_0083.94_laptop.jpg
+91.71,MUNCUL,laptop,0.63,snapshots/20261208_131954_0091.71_laptop.jpg
+91.71,MUNCUL,carrot,0.50,snapshots/20261208_131954_0091.71_carrot.jpg
+94.25,MUNCUL,surfboard,0.50,snapshots/20261208_131954_0094.25_surfboard.jpg
+94.85,MUNCUL,banana,0.52,snapshots/20261208_131954_0094.85_banana.jpg
+95.59,MUNCUL,toothbrush,0.78,snapshots/20261208_131954_0095.59_toothbrush.jpg
+96.59,MUNCUL,laptop,0.52,snapshots/20261208_131954_0096.59_laptop.jpg
+97.59,MUNCUL,bottle,0.54,snapshots/20261208_131954_0097.59_bottle.jpg

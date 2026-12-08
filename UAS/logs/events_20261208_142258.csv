@@ -1,0 +1,35 @@
+t_s,event,class,conf,snapshot
+3.45,MUNCUL,laptop,0.61,snapshots/20261208_142258_0003.45_laptop.jpg
+3.68,MUNCUL,tv,0.51,snapshots/20261208_142258_0003.68_tv.jpg
+3.75,MUNCUL,chair,0.86,snapshots/20261208_142258_0003.75_chair.jpg
+4.45,MUNCUL,person,0.55,snapshots/20261208_142258_0004.45_person.jpg
+4.62,MUNCUL,bottle,0.53,snapshots/20261208_142258_0004.62_bottle.jpg
+5.02,MUNCUL,vase,0.77,snapshots/20261208_142258_0005.02_vase.jpg
+6.18,MUNCUL,cup,0.50,snapshots/20261208_142258_0006.18_cup.jpg
+12.92,MUNCUL,person,0.50,snapshots/20261208_142258_0012.92_person.jpg
+19.25,MUNCUL,person,0.68,snapshots/20261208_142258_0019.25_person.jpg
+19.38,MUNCUL,bed,0.63,snapshots/20261208_142258_0019.38_bed.jpg
+19.62,MUNCUL,remote,0.64,snapshots/20261208_142258_0019.62_remote.jpg
+20.65,MUNCUL,dog,0.74,snapshots/20261208_142258_0020.65_dog.jpg
+21.01,MUNCUL,keyboard,0.72,snapshots/20261208_142258_0021.01_keyboard.jpg
+21.08,MUNCUL,cup,0.74,snapshots/20261208_142258_0021.08_cup.jpg
+21.15,MUNCUL,laptop,0.75,snapshots/20261208_142258_0021.15_laptop.jpg
+21.22,MUNCUL,dining table,0.50,snapshots/20261208_142258_0021.22_dining_table.jpg
+21.78,MUNCUL,vase,0.75,snapshots/20261208_142258_0021.78_vase.jpg
+22.25,MUNCUL,chair,0.54,snapshots/20261208_142258_0022.25_chair.jpg
+22.59,MUNCUL,bottle,0.60,snapshots/20261208_142258_0022.59_bottle.jpg
+30.88,MUNCUL,person,0.50,snapshots/20261208_142258_0030.88_person.jpg
+31.93,MUNCUL,vase,0.89,snapshots/20261208_142258_0031.93_vase.jpg
+32.02,MUNCUL,laptop,0.66,snapshots/20261208_142258_0032.02_laptop.jpg
+32.21,MUNCUL,chair,0.61,snapshots/20261208_142258_0032.21_chair.jpg
+32.41,MUNCUL,cup,0.60,snapshots/20261208_142258_0032.41_cup.jpg
+34.64,MUNCUL,bottle,0.52,snapshots/20261208_142258_0034.64_bottle.jpg
+35.88,MUNCUL,mouse,0.52,snapshots/20261208_142258_0035.88_mouse.jpg
+36.11,MUNCUL,orange,0.71,snapshots/20261208_142258_0036.11_orange.jpg
+36.37,MUNCUL,person,0.62,snapshots/20261208_142258_0036.37_person.jpg
+40.61,MUNCUL,cell phone,0.53,snapshots/20261208_142258_0040.61_cell_phone.jpg
+47.07,MUNCUL,bed,0.76,snapshots/20261208_142258_0047.07_bed.jpg
+48.88,MUNCUL,chair,0.78,snapshots/20261208_142258_0048.88_chair.jpg
+60.34,MUNCUL,refrigerator,0.51,snapshots/20261208_142258_0060.34_refrigerator.jpg
+77.83,MUNCUL,person,0.56,snapshots/20261208_142258_0077.83_person.jpg
+85.08,MUNCUL,laptop,0.82,snapshots/20261208_142258_0085.08_laptop.jpg

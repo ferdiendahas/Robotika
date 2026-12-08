@@ -5,15 +5,18 @@ Model `yolov8n.pt` sudah dilatih di dataset **COCO (80 kelas)**. Tanpa training 
 ## Peran default di `robot_hybrid.py`
 | Peran | Kelas | Perilaku robot |
 |---|---|---|
-| **STOP** | person, dog, cat, bicycle, motorcycle, car | berhenti (`0`) bila objek dekat |
+| **IKUT** | person | tengah → berhenti (`0`), kanan → belok kanan (`3`), kiri → belok kiri (`2`) |
+| **STOP** | dog, cat, bicycle, motorcycle, car | berhenti (`0`) bila objek dekat |
 | **KANAN** | bottle (botol minum) | belok kanan (`3`), posisi di frame tidak berpengaruh |
 | **KIRI** | cell phone (HP) | belok kiri (`2`), posisi di frame tidak berpengaruh |
 | **HINDAR** | chair, couch, bench, potted plant, cup, backpack, suitcase, dining table, tv, laptop, bed, teddy bear | tengah → stop+belok kiri (`5`), kiri → belok kanan (`3`), kanan → belok kiri (`2`) |
 | **PANTAU** | semua kelas lain | hanya dicatat (snapshot + log), robot tidak berubah gerak |
 
-"Dekat" = luas kotak ≥ 12% frame (`--near`), kecuali kelas belok yang pakai ≥ 4% (`--near-belok`) karena botol dan HP kotaknya kecil. Ubah peran lewat `--stop`, `--avoid`, `--kanan`, dan `--kiri`; `--abaikan` membuang kelas dari kendali tanpa mematikan pencatatannya. Prioritas: STOP > KANAN/KIRI > HINDAR > maju, dan `--prio belok` menukar STOP dengan KANAN/KIRI. Dalam satu peran, kotak yang lebih besar (lebih dekat) menang.
+"Dekat" = luas kotak ≥ 12% frame (`--near`), kecuali kelas belok yang pakai ≥ 4% (`--near-belok`) karena botol dan HP kotaknya kecil. Ubah peran lewat `--stop`, `--avoid`, `--kanan`, dan `--kiri`; `--abaikan` membuang kelas dari kendali tanpa mematikan pencatatannya. Prioritas: IKUT > STOP > KANAN/KIRI > HINDAR > maju, dan `--prio belok` menukar STOP dengan KANAN/KIRI. Dalam satu peran, kotak yang lebih besar (lebih dekat) menang.
 
-Operator yang memegang botol atau HP selalu terbaca `person` → STOP, jadi belok tidak akan pernah muncul. Untuk demo pakai `--abaikan person`.
+Perhatikan arah IKUT berlawanan dengan HINDAR: IKUT mendekati objek (kanan → belok kanan), HINDAR menjauhi (kanan → belok kiri).
+
+Operator yang memegang botol atau HP selalu terbaca `person` → memicu IKUT, jadi belok botol/HP tidak akan muncul. Untuk demo pakai `--abaikan person`.
 
 ## 80 kelas COCO
 - **Orang & kendaraan:** person (orang), bicycle (sepeda), car (mobil), motorcycle (motor), airplane (pesawat), bus, train (kereta), truck (truk), boat (kapal)
