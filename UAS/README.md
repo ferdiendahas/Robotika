@@ -10,6 +10,31 @@ Webcam laptop → YOLOv8n → keputusan (aturan per kelas) → USB serial → ES
                        ↘ surveillance: hitung objek, snapshot, log CSV
 ```
 
+## Dokumen & demo
+
+Draf paper, slide presentasi, dan video demo ada di Google Drive:
+
+**https://drive.google.com/drive/folders/1qIaO4xcx1JsC5DZA-v7pQyAJ-z7hAAih**
+
+| Isi folder Drive | Keterangan |
+|---|---|
+| Draf paper | laporan tugas UAS (format paper) |
+| Slide presentasi | bahan presentasi di kelas |
+| Video demo | rekaman robot berjalan: stop, belok kanan/kiri, mode cepat |
+
+Dipakai sebagai cadangan kalau berkasnya tidak bisa dibuka langsung dari repo ini (GitHub tidak menampilkan pratinjau PPT dan menolak memutar video besar).
+
+## Daftar isi
+
+- [Isi folder](#isi-folder)
+- [Perangkat](#perangkat)
+- [Instalasi](#instalasi)
+- [Cara penggunaan](#cara-penggunaan) — [kamera HP](#memakai-kamera-hp), [jarak berhenti](#mengatur-jarak-berhenti), [kecepatan adaptif](#kecepatan-adaptif), [aturan keputusan](#aturan-keputusan), [opsi](#opsi)
+- [Hasil run](#hasil-run)
+- [Masalah umum](#masalah-umum)
+- [Keselamatan](#keselamatan)
+- [Catatan](#catatan)
+
 ## Isi folder
 
 ```
@@ -161,8 +186,9 @@ Label tiap kotak menampilkan luas kotak dalam persen untuk mengkalibrasi `--near
 | Opsi | Default | Fungsi |
 |---|---|---|
 | `--port` | `auto` | `auto`, `none` (dry-run), atau nama port |
+| `--baud` | `115200` | baud rate serial, harus sama dengan firmware |
 | `--source` | `0` | indeks OpenCV, nama kamera (`hp`, `"Desk View"`), atau path video |
-| `--list-kamera` | — | tampilkan indeks kamera yang terbaca lalu keluar |
+| `--list-kamera` | — | tampilkan indeks kamera **dan** nama perangkat ffmpeg, lalu keluar |
 | `--conf` | `0.5` | ambang keyakinan deteksi |
 | `--near` | `0.12` | luas kotak minimal agar dianggap dekat |
 | `--near-belok` | `0.04` | ambang dekat khusus kelas belok (botol/HP kotaknya kecil) |

@@ -1,0 +1,97 @@
+t_s,event,class,conf,snapshot
+3.56,MUNCUL,bed,0.54,snapshots/20261208_144515_0003.56_bed.jpg
+3.96,MUNCUL,laptop,0.76,snapshots/20261208_144515_0003.96_laptop.jpg
+4.30,MUNCUL,chair,0.52,snapshots/20261208_144515_0004.30_chair.jpg
+5.49,MUNCUL,dining table,0.54,snapshots/20261208_144515_0005.49_dining_table.jpg
+6.09,MUNCUL,keyboard,0.51,snapshots/20261208_144515_0006.09_keyboard.jpg
+6.39,MUNCUL,person,0.71,snapshots/20261208_144515_0006.39_person.jpg
+9.33,MUNCUL,keyboard,0.68,snapshots/20261208_144515_0009.33_keyboard.jpg
+12.96,MUNCUL,bench,0.53,snapshots/20261208_144515_0012.96_bench.jpg
+14.26,MUNCUL,chair,0.56,snapshots/20261208_144515_0014.26_chair.jpg
+16.16,MUNCUL,keyboard,0.64,snapshots/20261208_144515_0016.16_keyboard.jpg
+16.69,MUNCUL,laptop,0.62,snapshots/20261208_144515_0016.69_laptop.jpg
+21.96,MUNCUL,keyboard,0.58,snapshots/20261208_144515_0021.96_keyboard.jpg
+24.16,MUNCUL,chair,0.59,snapshots/20261208_144515_0024.16_chair.jpg
+29.55,MUNCUL,tv,0.65,snapshots/20261208_144515_0029.55_tv.jpg
+30.03,MUNCUL,laptop,0.86,snapshots/20261208_144515_0030.03_laptop.jpg
+30.29,MUNCUL,remote,0.63,snapshots/20261208_144515_0030.29_remote.jpg
+32.22,MUNCUL,bottle,0.73,snapshots/20261208_144515_0032.22_bottle.jpg
+34.45,MUNCUL,bed,0.77,snapshots/20261208_144515_0034.45_bed.jpg
+35.15,MUNCUL,person,0.63,snapshots/20261208_144515_0035.15_person.jpg
+35.15,MUNCUL,cell phone,0.58,snapshots/20261208_144515_0035.15_cell_phone.jpg
+38.09,MUNCUL,traffic light,0.81,snapshots/20261208_144515_0038.09_traffic_light.jpg
+41.32,MUNCUL,vase,0.61,snapshots/20261208_144515_0041.32_vase.jpg
+41.69,MUNCUL,person,0.67,snapshots/20261208_144515_0041.69_person.jpg
+45.93,MUNCUL,couch,0.51,snapshots/20261208_144515_0045.93_couch.jpg
+49.39,MUNCUL,chair,0.69,snapshots/20261208_144515_0049.39_chair.jpg
+51.02,MUNCUL,person,0.71,snapshots/20261208_144515_0051.02_person.jpg
+53.57,MUNCUL,car,0.56,snapshots/20261208_144515_0053.57_car.jpg
+53.78,MUNCUL,vase,0.53,snapshots/20261208_144515_0053.78_vase.jpg
+57.86,MUNCUL,cat,0.53,snapshots/20261208_144515_0057.86_cat.jpg
+58.62,MUNCUL,toilet,0.60,snapshots/20261208_144515_0058.62_toilet.jpg
+59.05,MUNCUL,mouse,0.52,snapshots/20261208_144515_0059.05_mouse.jpg
+59.55,MUNCUL,book,0.57,snapshots/20261208_144515_0059.55_book.jpg
+59.89,MUNCUL,cell phone,0.77,snapshots/20261208_144515_0059.89_cell_phone.jpg
+62.45,MUNCUL,suitcase,0.52,snapshots/20261208_144515_0062.45_suitcase.jpg
+63.42,MUNCUL,bear,0.87,snapshots/20261208_144515_0063.42_bear.jpg
+65.59,MUNCUL,dining table,0.54,snapshots/20261208_144515_0065.59_dining_table.jpg
+67.39,MUNCUL,cake,0.58,snapshots/20261208_144515_0067.39_cake.jpg
+69.32,MUNCUL,chair,0.51,snapshots/20261208_144515_0069.32_chair.jpg
+71.22,MUNCUL,dining table,0.53,snapshots/20261208_144515_0071.22_dining_table.jpg
+72.55,MUNCUL,laptop,0.80,snapshots/20261208_144515_0072.55_laptop.jpg
+73.35,MUNCUL,cell phone,0.51,snapshots/20261208_144515_0073.35_cell_phone.jpg
+74.45,MUNCUL,chair,0.53,snapshots/20261208_144515_0074.45_chair.jpg
+75.41,MUNCUL,person,0.73,snapshots/20261208_144515_0075.41_person.jpg
+75.63,MUNCUL,mouse,0.68,snapshots/20261208_144515_0075.63_mouse.jpg
+83.55,MUNCUL,kite,0.57,snapshots/20261208_144515_0083.55_kite.jpg
+85.38,MUNCUL,chair,0.58,snapshots/20261208_144515_0085.38_chair.jpg
+87.77,MUNCUL,dining table,0.72,snapshots/20261208_144515_0087.77_dining_table.jpg
+87.77,MUNCUL,sink,0.56,snapshots/20261208_144515_0087.77_sink.jpg
+93.18,MUNCUL,keyboard,0.73,snapshots/20261208_144515_0093.18_keyboard.jpg
+93.38,MUNCUL,airplane,0.58,snapshots/20261208_144515_0093.38_airplane.jpg
+93.82,MUNCUL,kite,0.50,snapshots/20261208_144515_0093.82_kite.jpg
+100.11,MUNCUL,chair,0.62,snapshots/20261208_144515_0100.11_chair.jpg
+104.51,MUNCUL,dining table,0.67,snapshots/20261208_144515_0104.51_dining_table.jpg
+104.68,MUNCUL,sink,0.69,snapshots/20261208_144515_0104.68_sink.jpg
+104.98,MUNCUL,bed,0.56,snapshots/20261208_144515_0104.98_bed.jpg
+106.28,MUNCUL,bottle,0.53,snapshots/20261208_144515_0106.28_bottle.jpg
+106.85,MUNCUL,traffic light,0.65,snapshots/20261208_144515_0106.85_traffic_light.jpg
+112.52,MUNCUL,tv,0.54,snapshots/20261208_144515_0112.52_tv.jpg
+112.92,MUNCUL,person,0.53,snapshots/20261208_144515_0112.92_person.jpg
+113.04,MUNCUL,car,0.70,snapshots/20261208_144515_0113.04_car.jpg
+115.13,MUNCUL,bottle,0.52,snapshots/20261208_144515_0115.13_bottle.jpg
+123.32,MUNCUL,chair,0.57,snapshots/20261208_144515_0123.32_chair.jpg
+132.25,MUNCUL,tv,0.62,snapshots/20261208_144515_0132.25_tv.jpg
+132.95,MUNCUL,cup,0.58,snapshots/20261208_144515_0132.95_cup.jpg
+133.15,MUNCUL,laptop,0.54,snapshots/20261208_144515_0133.15_laptop.jpg
+133.61,MUNCUL,bottle,0.61,snapshots/20261208_144515_0133.61_bottle.jpg
+136.65,MUNCUL,chair,0.53,snapshots/20261208_144515_0136.65_chair.jpg
+136.87,MUNCUL,oven,0.74,snapshots/20261208_144515_0136.87_oven.jpg
+140.16,MUNCUL,tv,0.53,snapshots/20261208_144515_0140.16_tv.jpg
+140.41,MUNCUL,bottle,0.54,snapshots/20261208_144515_0140.41_bottle.jpg
+145.64,MUNCUL,refrigerator,0.58,snapshots/20261208_144515_0145.64_refrigerator.jpg
+149.71,MUNCUL,chair,0.53,snapshots/20261208_144515_0149.71_chair.jpg
+150.21,MUNCUL,cup,0.91,snapshots/20261208_144515_0150.21_cup.jpg
+150.51,MUNCUL,dining table,0.51,snapshots/20261208_144515_0150.51_dining_table.jpg
+151.65,MUNCUL,toothbrush,0.59,snapshots/20261208_144515_0151.65_toothbrush.jpg
+152.47,MUNCUL,clock,0.51,snapshots/20261208_144515_0152.47_clock.jpg
+153.07,MUNCUL,cat,0.69,snapshots/20261208_144515_0153.07_cat.jpg
+153.14,MUNCUL,person,0.56,snapshots/20261208_144515_0153.14_person.jpg
+154.82,MUNCUL,vase,0.61,snapshots/20261208_144515_0154.82_vase.jpg
+167.96,MUNCUL,person,0.54,snapshots/20261208_144515_0167.96_person.jpg
+169.60,MUNCUL,tv,0.60,snapshots/20261208_144515_0169.60_tv.jpg
+172.57,MUNCUL,person,0.52,snapshots/20261208_144515_0172.57_person.jpg
+172.62,MUNCUL,toothbrush,0.71,snapshots/20261208_144515_0172.62_toothbrush.jpg
+186.40,MUNCUL,backpack,0.52,snapshots/20261208_144515_0186.40_backpack.jpg
+188.74,MUNCUL,chair,0.53,snapshots/20261208_144515_0188.74_chair.jpg
+193.14,MUNCUL,person,0.55,snapshots/20261208_144515_0193.14_person.jpg
+207.67,MUNCUL,person,0.73,snapshots/20261208_144515_0207.67_person.jpg
+208.00,MUNCUL,chair,0.56,snapshots/20261208_144515_0208.00_chair.jpg
+225.39,MUNCUL,laptop,0.63,snapshots/20261208_144515_0225.39_laptop.jpg
+227.23,MUNCUL,person,0.62,snapshots/20261208_144515_0227.23_person.jpg
+234.77,MUNCUL,laptop,0.50,snapshots/20261208_144515_0234.77_laptop.jpg
+245.94,MUNCUL,laptop,0.51,snapshots/20261208_144515_0245.94_laptop.jpg
+250.86,MUNCUL,person,0.63,snapshots/20261208_144515_0250.86_person.jpg
+251.26,MUNCUL,bottle,0.65,snapshots/20261208_144515_0251.26_bottle.jpg
+251.26,MUNCUL,chair,0.53,snapshots/20261208_144515_0251.26_chair.jpg
+251.31,MUNCUL,vase,0.78,snapshots/20261208_144515_0251.31_vase.jpg
